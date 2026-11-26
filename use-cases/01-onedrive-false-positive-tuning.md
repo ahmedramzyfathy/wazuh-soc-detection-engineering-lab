@@ -29,3 +29,14 @@ This was a scoped tuning decision for a known lab context—not a blanket allowl
 ## Follow-up
 
 Export the exact live XML and attach a controlled positive/negative rule test transcript before public release.
+
+
+## Evidence screenshots
+
+**Original alert — rule 61640, level 12.** Wazuh identified the process-creation alert before tuning.
+
+![Wazuh alert 61640 before tuning](../evidence/onedrive/01-baseline-61640.jpg)
+
+**Tuned alert — rule 100110, level 5.** Dashboard view of the matching tuned alert.
+
+![Wazuh tuned alert 100110](../evidence/onedrive/02-tuned-100110.jpg)
