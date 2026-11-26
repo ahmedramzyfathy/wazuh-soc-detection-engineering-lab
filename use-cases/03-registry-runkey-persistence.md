@@ -56,16 +56,16 @@ Four named test entries were removed from the current user's Run key. The subseq
 
 **Sysmon telemetry.** Event ID 13 shows `reg.exe` updating the Run key with a test executable path under `Temp`.
 
-![Sysmon Event ID 13 Registry value change](../evidence/registry/03-sysmon-event-13.jpg)
+![Sysmon Event ID 13 Registry value change](../evidence/03-sysmon-event-13.jpg)
 
 **Positive test.** Wazuh records custom rule `100130` for the Temp path.
 
-![Wazuh positive detection rule 100130](../evidence/registry/01-positive-100130.jpg)
+![Wazuh positive detection rule 100130](../evidence/01-positive-100130.jpg)
 
 **Negative test comparison.** The Program Files test matched baseline rule `92302`, while the Temp test matched custom rule `100130`.
 
-![Wazuh baseline versus custom registry alert](../evidence/registry/02-positive-negative-comparison.jpg)
+![Wazuh baseline versus custom registry alert](../evidence/02-positive-negative-comparison.jpg)
 
 **Cleanup.** After removing the named test Run values, the Registry query displayed the pre-existing startup entries.
 
-![Registry cleanup verification](../evidence/registry/04-cleanup.jpg)
+![Registry cleanup verification](../evidence/04-cleanup.jpg)
