@@ -1,0 +1,52 @@
+# 03 — Registry Run Key persistence detection
+
+**Status:** Live positive and negative tests passed  
+**Dates:** 25–26 November 2026  
+**Technique:** `T1547.001` — Registry Run Keys / Startup Folder  
+**Telemetry:** Sysmon Event ID 13 — Registry Value Set  
+**Baseline:** `92300` (level 0 parent), `92302` (level 6)  
+**Custom rule:** `100130` / Level 9
+
+## Test objective
+
+Identify a Run Key value that references an executable in a user-writable directory, without classifying every Startup change as malicious. The test wrote placeholder paths; no malware was created or run.
+
+## Initial telemetry gap
+
+Atomic Red Team `T1547.001-1` added a `Run` value. The value existed in the Registry, but no Sysmon Event ID 13 was initially available. Sysmon reported `No rules installed`. A targeted configuration was loaded for Run and RunOnce Registry modifications and Process Create telemetry was retained. Retesting then produced Event ID 13, and Wazuh generated the default `92302` alert.
+
+```powershell
+Invoke-AtomicTest T1547.001 -TestNumbers 1
+```
+
+## Baseline detection review
+
+The Wazuh parent rule `92300` checked Sysmon registry telemetry and an autostart-related TargetObject. Rule `92302` added the condition that `reg.exe` modified the entry. The default rule alerted at level 6, but did not distinguish the destination executable path.
+
+## Custom detection and troubleshooting
+
+The new `100130` rule chained from `92300` and examined `win.eventdata.details` for an executable path under the user's `AppData\Local\Temp` or `Downloads`.
+
+The first regex did not match the doubled backslash representation in the ingested alert. A Python test against the actual stored field returned `NO MATCH`; a revised expression allowing one or more backslashes returned `MATCH`. After `wazuh-analysisd -t` passed and the manager restarted, the live retest was successful.
+
+This was a field-format mismatch, not a failure to collect the Windows event.
+
+## Positive test
+
+A placeholder executable path was written to the user's Temp folder through a new Run value. Wazuh generated **rule `100130`, level 9**.
+
+## Negative test
+
+A separate Run value referenced `C:\Program Files\SOC-Lab\safe-demo.exe`. That event produced **the original `92302`, level 6**, and did not trigger `100130`. This verified the intended path distinction for the two sampled values.
+
+## Cleanup
+
+Four named test entries were removed from the current user's Run key. The subsequent query showed the existing OneDrive and Edge autostart entries, with the test values absent.
+
+## Limitations
+
+- The test paths referred to nonexistent executables.
+- A writable path is suspicious context, not proof of malware.
+- The regex covers selected directory forms, not every writable path, variable expansion, or interpreter invocation.
+- The positive and negative checks are individual lab samples, not production false-positive-rate measurements.
+- The active XML and relevant screenshots still require review before making the repository public.
