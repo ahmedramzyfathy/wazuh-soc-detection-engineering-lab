@@ -1,0 +1,15 @@
+# Exclude secrets, environment files, and raw working logs.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+**/alerts.json
+**/archives.json
+**/ossec.conf
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
