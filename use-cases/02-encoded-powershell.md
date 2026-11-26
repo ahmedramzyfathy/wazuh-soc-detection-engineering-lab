@@ -41,3 +41,22 @@ Sysmon recorded the process; no **new** `100120` alert appeared within the inspe
 ## Limits
 
 The validation used a specific Atomic Test sample, not an exhaustive set of PowerShell argument variations. Encoded commands can also be legitimate. Exact XML export and reviewed evidence screenshots are pending for the public portfolio.
+
+
+## Evidence screenshots
+
+**Atomic Red Team execution.** Controlled `T1059.001-17` test output.
+
+![Atomic Red Team encoded PowerShell test](../evidence/powershell/01-atomic-test.jpg)
+
+**Positive Wazuh alert.** The Events view shows the encoded PowerShell detection, rule `100120`, level 8.
+
+![Wazuh encoded PowerShell rule 100120](../evidence/powershell/02-wazuh-positive.jpg)
+
+**MITRE mapping.** Alert details record `T1059.001`.
+
+![Wazuh rule 100120 MITRE technique metadata](../evidence/powershell/03-mitre-fields.jpg)
+
+**Negative control.** Normal PowerShell invocation observed without a new custom encoded-command alert.
+
+![Normal PowerShell negative control](../evidence/powershell/04-negative-control.jpg)
