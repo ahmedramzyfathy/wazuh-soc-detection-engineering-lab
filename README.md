@@ -4,7 +4,7 @@ Practical detection engineering and investigation work in an isolated Windows/Wa
 
 **Environment:** Windows 10 endpoint (`SOC-WIN-ENDPOINT`), Sysmon, Wazuh 4.14.10 (`SOC-WAZUH-SERVER`), VMware Workstation, and Atomic Red Team. Logs are forwarded from the endpoint to Wazuh for analysis.
 
-> **Project state:** Working documentation, not a production detection pack. Three cases have observed lab results. Rule source exports and the evidence screenshots are still pending upload and final review before making this repository public.
+> **Project state:** Working documentation, not a production detection pack. Three cases have observed lab results. The ten evidence screenshots have been uploaded and linked. Rule source exports and a final privacy review are still pending before making this repository public.
 
 ## Recorded use cases
 
@@ -28,7 +28,7 @@ The listed rules represent **lab detection behavior**, not confirmed malicious i
 ## Repository layout
 
 - [`use-cases/`](use-cases/) — investigation notes with actual observations and limits.
-- [`evidence/`](evidence/) — screenshot register; image upload is pending, see [evidence register](evidence/README.md).
+- [`evidence/`](evidence/) — uploaded lab screenshots; see [evidence register](evidence/README.md).
 - [`rules/`](rules/) — rule export checklist and rule source pending direct verification.
 - [`docs/`](docs/) — lab components, follow-up work, and publication checks.
 
