@@ -47,16 +47,16 @@ The validation used a specific Atomic Test sample, not an exhaustive set of Powe
 
 **Atomic Red Team execution.** Controlled `T1059.001-17` test output.
 
-![Atomic Red Team encoded PowerShell test](../evidence/powershell/01-atomic-test.jpg)
+![Atomic Red Team encoded PowerShell test](../evidence/01-atomic-test.jpg)
 
 **Positive Wazuh alert.** The Events view shows the encoded PowerShell detection, rule `100120`, level 8.
 
-![Wazuh encoded PowerShell rule 100120](../evidence/powershell/02-wazuh-positive.jpg)
+![Wazuh encoded PowerShell rule 100120](../evidence/02-wazuh-positive.jpg)
 
 **MITRE mapping.** Alert details record `T1059.001`.
 
-![Wazuh rule 100120 MITRE technique metadata](../evidence/powershell/03-mitre-fields.jpg)
+![Wazuh rule 100120 MITRE technique metadata](../evidence/03-mitre-fields.jpg)
 
 **Negative control.** Normal PowerShell invocation observed without a new custom encoded-command alert.
 
-![Normal PowerShell negative control](../evidence/powershell/04-negative-control.jpg)
+![Normal PowerShell negative control](../evidence/04-negative-control.jpg)
