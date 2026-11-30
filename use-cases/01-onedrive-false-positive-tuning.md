@@ -1,10 +1,12 @@
 # 01 — Tuning a false-positive explorer.exe alert
 
-**Status:** Observed in lab; final XML export and screenshot upload pending  
+**Status:** Observed in lab; original XML and screenshots uploaded  
 **Endpoint:** `SOC-WIN-ENDPOINT`  
 **Telemetry:** Sysmon Event ID 1 — Process Create  
 **Original:** `61640` / Level 12  
 **Tuned:** `100110` / Level 5
+
+**Rule XML:** [`soc_lab_tuning.xml`](../rules/soc_lab_tuning.xml) — direct export of the lab rule.
 
 ## Investigation
 
@@ -20,7 +22,7 @@ Fields examined:
 
 The source alert `61640` was visible in Wazuh. The selected OneDrive event was replayed and the custom `100110` detection was observed at level 5. A separate negative check did not satisfy all tuned conditions.
 
-**Evidence:** Baseline `61640` screenshot and tuned `100110` result are captured in the private starter evidence package. Review and upload are pending.
+**Evidence:** Baseline `61640` and tuned `100110` screenshots are linked below.
 
 ## Assessment
 
@@ -28,7 +30,7 @@ This was a scoped tuning decision for a known lab context—not a blanket allowl
 
 ## Follow-up
 
-Export the exact live XML and attach a controlled positive/negative rule test transcript before public release.
+Re-run a controlled positive/negative rule test transcript after any rule change, and complete a privacy review before public release.
 
 
 ## Evidence screenshots
