@@ -83,6 +83,53 @@ The detection deliberately focuses on one command-line pattern. It can miss task
 
 The meaningful result is a **validated live positive**, a **benign control without a new custom alert**, and **verified cleanup**. Broader detection coverage would require more test cases.
 
-## Evidence
+## Evidence — screenshots from the lab
 
-Selected screenshots from these sessions are queued for the repository's `evidence/` directory, including the Windows/Task Scheduler event, baseline Wazuh alert, Sysmon process context, rule configuration, positive alert, negative control, and cleanup. The original screenshots are retained privately and should be inspected/redacted before public release.
+All figures below are screenshots from the Windows VM and the Wazuh investigation. The source filenames are preserved in the [evidence register](../evidence/README.md).
+
+### Initial event and baseline
+
+The initial Atomic test created `spawn`. Task Scheduler Event ID 106 confirms registration; Wazuh rule `67014` emitted a level-3 alert.
+
+![Windows Task Scheduler Event ID 106 after the Atomic test](../evidence/04-01-windows-event-106.jpg)
+
+![Wazuh baseline rule 67014 for Task Scheduler registration](../evidence/04-02-wazuh-baseline-67014.jpg)
+
+Sysmon Event ID 1 includes the actual `schtasks.exe` command line, which the Task Scheduler registration event itself did not provide.
+
+![Sysmon process creation and schtasks command line](../evidence/04-03-sysmon-commandline.jpg)
+
+### Rule analysis and configuration validation
+
+The installed base rule `61603` covers Sysmon Process Create events. The custom rule adds the targeted command-line conditions and passes the analysis daemon's configuration test.
+
+[Inspect the original Sysmon rule 61603 screenshot](../evidence/04-04-base-rule-61603.jpg)
+
+![Custom scheduled-task rule 100140 and configuration validation](../evidence/04-05-custom-rule-100140-validation.jpg)
+
+### Live positive validation
+
+The ONLOGON task referenced a nonexistent executable under `C:\Users\Public`. Wazuh generated a level-9 alert under `100140`.
+
+[Inspect the Windows positive task-creation result](../evidence/04-06-live-positive-task-created.jpg)
+
+![Wazuh custom rule 100140 live positive alert](../evidence/04-07-positive-rule-100140.jpg)
+
+### Negative control
+
+A second ONLOGON task referenced `C:\Windows\System32\notepad.exe`. Registration produced a baseline level-3 Task Scheduler alert, while the custom rule view showed no new `100140` alert in the checked time window.
+
+![Wazuh baseline alerts for both task registrations](../evidence/04-08-negative-baseline-67014.jpg)
+
+![Wazuh custom rule view retaining only the earlier positive alert](../evidence/04-09-negative-no-new-100140.jpg)
+
+[Inspect the negative task name confirmed in Event ID 106](../evidence/04-10-negative-taskname-confirmation.jpg)
+
+### Cleanup
+
+The `spawn`, positive and negative test tasks were no longer present following removal.
+
+![Final cleanup and task absence verification](../evidence/04-11-cleanup-confirmed.jpg)
+
+> **Publication note:** These are private-lab screenshots and may show usernames, device names, or internal IP addresses. Review and redact copies before changing repository visibility; retain evidence fields and rule IDs accurately.
+
