@@ -1,0 +1,13 @@
+CASE 04 — Scheduled Task (T1053.005) | Evidence upload
+
+These are cropped screenshots from actual lab sessions, not generated examples.
+
+GitHub upload steps:
+1. Extract this archive locally.
+2. Open your private repo's evidence/ directory on GitHub.
+3. Upload the 11 JPG files (not the ZIP) into evidence/.
+4. Confirm the filenames remain unchanged and Commit changes.
+
+Privacy: screenshots may include internal addresses, lab account names and local paths.
+Review/redact copies before switching the repository to Public.
+Do not edit or invent the security telemetry itself.
