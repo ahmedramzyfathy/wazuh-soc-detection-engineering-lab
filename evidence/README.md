@@ -1,6 +1,6 @@
 # Evidence register
 
-Ten screenshots from the Windows/Wazuh lab were uploaded on 26 November 2026 and linked from the three use-case write-ups. These are lab screenshots, not external illustrations.
+Ten screenshots for cases 01–03 and eleven screenshots for case 04 have been uploaded and linked from the four use-case write-ups. These are lab screenshots, not external illustrations.
 
 | Case | Screenshot | What it shows |
 | --- | --- | --- |
@@ -19,9 +19,9 @@ Ten screenshots from the Windows/Wazuh lab were uploaded on 26 November 2026 and
 
 Screenshots may contain private IP addresses, local usernames, desktop paths, and unrelated application data. Review and redact **copies** for public release while preserving the original evidence in private storage. Do not alter alert fields or rule IDs.
 
-## Case 04 — Scheduled Task detection (upload pending)
+## Case 04 — Scheduled Task detection (uploaded and linked)
 
-The selected screenshots are prepared in a separate private upload bundle. They are **not yet present in the repository**. Upload them directly to `evidence/`, preserving these filenames:
+All eleven screenshots were uploaded to `evidence/` on 30 November 2026 and linked from the [case 04 write-up](../use-cases/04-scheduled-task-persistence.md):
 
 | Screenshot | Description |
 | --- | --- |
