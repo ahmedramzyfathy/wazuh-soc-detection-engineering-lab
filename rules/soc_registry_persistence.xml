@@ -1,0 +1,15 @@
+<group name="windows,sysmon,soc_persistence,">
+
+  <rule id="100130" level="9">
+    <if_sid>92300</if_sid>
+
+    <field name="win.eventdata.details" type="pcre2">(?i)^[a-z]:\\+Users\\+[^\\]+\\+(?:AppData\\+Local\\+Temp|Downloads)\\+</field>
+
+    <description>SOC LAB - Suspicious Registry Run Key persistence from user-writable directory</description>
+
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+  </rule>
+
+</group>
