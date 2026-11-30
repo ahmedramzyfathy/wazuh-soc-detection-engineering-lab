@@ -1,0 +1,16 @@
+<group name="sysmon,local_tuning,">
+
+  <rule id="100110" level="5">
+    <if_sid>61640</if_sid>
+
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\{1,2}Windows\\{1,2}explorer\.exe$</field>
+
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\{1,2}Users\\{1,2}[^\\]+\\{1,2}AppData\\{1,2}Local\\{1,2}Microsoft\\{1,2}OneDrive\\{1,2}OneDrive\.exe$</field>
+
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)^\s*/updateInstalled\s+/background\s*$</field>
+
+    <description>SOC LAB - Likely benign OneDrive update launching explorer.exe</description>
+    <group>sysmon_event1,local_tuning,</group>
+  </rule>
+
+</group>
