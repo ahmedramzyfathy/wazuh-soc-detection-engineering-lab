@@ -1,0 +1,21 @@
+<group name="windows,sysmon,encoded_powershell,">
+
+  <rule id="100120" level="8">
+
+    <if_group>sysmon_event1</if_group>
+
+    <field name="win.eventdata.image" type="pcre2">(?i)powershell\.exe$</field>
+
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:^|\s)-(?:e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}</field>
+
+    <description>SOC LAB - Encoded PowerShell command execution detected</description>
+
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+
+    <group>powershell_execution,attack_simulation,</group>
+
+  </rule>
+
+</group>
