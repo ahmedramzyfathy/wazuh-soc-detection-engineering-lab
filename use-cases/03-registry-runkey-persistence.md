@@ -7,6 +7,8 @@
 **Baseline:** `92300` (level 0 parent), `92302` (level 6)  
 **Custom rule:** `100130` / Level 9
 
+**Rule XML:** [`soc_registry_persistence.xml`](../rules/soc_registry_persistence.xml) — direct export of the lab rule.
+
 ## Test objective
 
 Identify a Run Key value that references an executable in a user-writable directory, without classifying every Startup change as malicious. The test wrote placeholder paths; no malware was created or run.
@@ -49,7 +51,7 @@ Four named test entries were removed from the current user's Run key. The subseq
 - A writable path is suspicious context, not proof of malware.
 - The regex covers selected directory forms, not every writable path, variable expansion, or interpreter invocation.
 - The positive and negative checks are individual lab samples, not production false-positive-rate measurements.
-- The active XML and relevant screenshots still require review before making the repository public.
+- Original XML and evidence screenshots are uploaded; public-release privacy review is pending.
 
 
 ## Evidence screenshots
