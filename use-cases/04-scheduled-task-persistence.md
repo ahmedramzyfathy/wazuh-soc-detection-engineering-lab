@@ -8,6 +8,8 @@
 **Wazuh baseline:** `67014` (level 3); process alerts `92032` and `92004`  
 **Custom rule:** `100140` (level 9), chained to Sysmon rule `61603`
 
+**Rule XML:** [`soc_scheduled_task.xml`](../rules/soc_scheduled_task.xml) — direct export of the lab rule.
+
 ## Objective
 
 Detect a scheduled task created with `schtasks.exe` that is configured to run at user logon and points to an executable under a user-writable directory. The intention was to distinguish a narrower persistence-related pattern from routine task registration, not to classify every scheduled task as malicious.
@@ -43,7 +45,7 @@ The custom rule checks all of the following in a single process event:
 
 The rule maps to `T1053.005`. Its XML passed `wazuh-analysisd -t` with exit code `0`, and the Wazuh manager was restarted.
 
-**Rule source:** The authoritative XML remains on the lab server at `/var/ossec/etc/rules/soc_scheduled_task.xml`; export and source review are pending. This note describes the observed detection, not a substitute for the actual XML.
+**Rule source:** [`soc_scheduled_task.xml`](../rules/soc_scheduled_task.xml) was exported directly from the manager's custom rules directory. This documented sample is the unchanged lab version.
 
 ### Test harness issue
 
