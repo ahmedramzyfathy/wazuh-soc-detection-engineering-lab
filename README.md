@@ -4,7 +4,7 @@ Practical detection engineering and investigation work in an isolated Windows/Wa
 
 **Environment:** Windows 10 endpoint (`SOC-WIN-ENDPOINT`), Sysmon, Wazuh 4.14.10 (`SOC-WAZUH-SERVER`), VMware Workstation, and Atomic Red Team. Logs are forwarded from the endpoint to Wazuh for analysis.
 
-> **Project state:** Working documentation, not a production detection pack. Three cases have observed lab results. The ten evidence screenshots have been uploaded and linked. Rule source exports and a final privacy review are still pending before making this repository public.
+> **Project state:** Working documentation, not a production detection pack. Four cases have observed lab results. The ten screenshots for cases 01–03 have been uploaded and linked; case 04 evidence screenshots are pending upload. Live rule source exports and a final privacy review are required before making this repository public.
 
 ## Recorded use cases
 
@@ -13,6 +13,7 @@ Practical detection engineering and investigation work in an isolated Windows/Wa
 | [01 — OneDrive false-positive tuning](use-cases/01-onedrive-false-positive-tuning.md) | Constrain a broad `explorer.exe` alert using known OneDrive parent context | `100110`, level 5 | Original alert and tuned replay observed; negative control recorded |
 | [02 — Encoded PowerShell](use-cases/02-encoded-powershell.md) | Sysmon process creation with encoded PowerShell argument | `100120`, level 8 | Atomic test, custom alert, and normal PowerShell control |
 | [03 — Registry Run Key persistence](use-cases/03-registry-runkey-persistence.md) | Startup entry pointing into user-controlled Temp/Downloads location | `100130`, level 9 | Positive and negative live tests, with cleanup |
+| [04 — Scheduled Task creation](use-cases/04-scheduled-task-persistence.md) | ONLOGON task via `schtasks.exe`, referencing a user-writable path | `100140`, level 9 | Event 106, Sysmon Event 1, live positive and negative tests, cleanup |
 
 The listed rules represent **lab detection behavior**, not confirmed malicious incidents. A matched alert is an investigation lead, not proof of compromise.
 
@@ -42,4 +43,4 @@ The listed rules represent **lab detection behavior**, not confirmed malicious i
 
 ## Next work
 
-Scheduled Task persistence (`T1053.005`) is the next planned case. It will be added only after host evidence and Wazuh detection have been verified.
+Scheduled Task persistence (`T1053.005`) has been validated and documented. The corresponding screenshots and the authoritative rule XML still need repository upload and final review.
