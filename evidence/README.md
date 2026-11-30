@@ -17,7 +17,7 @@ Ten screenshots for cases 01–03 and eleven screenshots for case 04 have been u
 
 ## Before making the repository public
 
-Screenshots may contain private IP addresses, local usernames, desktop paths, and unrelated application data. Review and redact **copies** for public release while preserving the original evidence in private storage. Do not alter alert fields or rule IDs.
+**The images have now been visually audited:** some include local usernames, machine names, a private IP address, or unrelated browser tabs. These are **raw private-lab evidence**, not sanitized public-release copies. Create redacted assets for a new public repository; replacing or deleting files in this repository does not remove the originals from commit history. Do not alter evidence fields, timestamps, rule IDs, or test outcomes.
 
 ## Case 04 — Scheduled Task detection (uploaded and linked)
 
@@ -25,16 +25,18 @@ All eleven screenshots were uploaded to `evidence/` on 30 November 2026 and link
 
 | Screenshot | Description |
 | --- | --- |
-| `04-01-windows-event-106.jpg` | Atomic scheduled-task registration and local Event ID 106 |
-| `04-02-wazuh-baseline-67014.jpg` | First Wazuh Task Scheduler alert |
-| `04-03-sysmon-commandline.jpg` | Sysmon Event ID 1 and `schtasks.exe` process context |
+| `04-01-windows-event-106.jpg` | Agent logging check and successful Atomic test; Event 106 output is in 04-03 |
+| `04-02-wazuh-baseline-67014.jpg` | Wazuh Event ID 106 filter returns one hit; rule ID/level not visible in crop |
+| `04-03-sysmon-commandline.jpg` | Both Event ID 106 task registration and Sysmon Event ID 1 command line |
 | `04-04-base-rule-61603.jpg` | Sysmon base rule inspected on the manager |
-| `04-05-custom-rule-100140-validation.jpg` | Custom XML and successful configuration check |
-| `04-06-live-positive-task-created.jpg` | Positive task creation in Windows |
-| `04-07-positive-rule-100140.jpg` | Wazuh live positive, custom level 9 |
-| `04-08-negative-baseline-67014.jpg` | Baseline task registration for both cases |
-| `04-09-negative-no-new-100140.jpg` | Only prior positive custom alert remains |
-| `04-10-negative-taskname-confirmation.jpg` | Negative task name in Event ID 106 |
-| `04-11-cleanup-confirmed.jpg` | Deletion and final no-task result |
+| `04-05-custom-rule-100140-validation.jpg` | Custom rule XML visible; validator result not visible in crop |
+| `04-06-live-positive-task-created.jpg` | Positive task creation confirmed; action path truncated on right |
+| `04-07-positive-rule-100140.jpg` | Wazuh rule 100140 query returns one hit; detail row not shown |
+| `04-08-negative-baseline-67014.jpg` | Baseline rule 67014 filter returns two hits; detail rows not shown |
+| `04-09-negative-no-new-100140.jpg` | Rule 100140 filter remains at one hit after benign control |
+| `04-10-negative-taskname-confirmation.jpg` | Task name and Event ID 106 visible; host/user/IP require redaction |
+| `04-11-cleanup-confirmed.jpg` | Intermediate negative task still exists, then is deleted; final query has no output |
 
 The original uncropped files remain part of the lab conversation archive. These selected crops retain the visible fields supporting the case notes.
+
+**Evidence quality:** Several Case 04 dashboard screenshots show queries/counts without expanded rows. Read the accompanying [case report](../use-cases/04-scheduled-task-persistence.md) for precise interpretation and [publication checklist](../docs/publication-checklist.md) for outstanding public-release work.
