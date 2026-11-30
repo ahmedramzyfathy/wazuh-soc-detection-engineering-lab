@@ -3,7 +3,7 @@
 - [ ] Export the live XML for custom rules `100110`, `100120`, `100130`, and `100140` directly from Wazuh.
 - [ ] Validate the exported rules and record the Wazuh version.
 - [x] Upload the ten selected screenshots for cases 01–03 and link them to their write-ups.
-- [ ] Upload and link the scheduled task case 04 screenshots.
+- [x] Upload and link the eleven scheduled task case 04 screenshots.
 - [ ] Inspect and redact copies of screenshots for public release: usernames, private addresses, browser data, unrelated tabs.
 - [ ] Verify each figure corresponds to the stated test and rule ID.
 - [ ] Keep positive, negative, and cleanup outcomes distinct.
@@ -14,4 +14,4 @@
 
 ## Completed lab case pending publication packaging
 
-`T1053.005` — Scheduled Task persistence: host telemetry, Wazuh baseline, custom live alert, sampled negative test, and cleanup verified. Evidence images and exact server XML export remain to be uploaded and reviewed.
+`T1053.005` — Scheduled Task persistence: host telemetry, Wazuh baseline, custom live alert, sampled negative test, and cleanup verified. Evidence images are now uploaded and linked. Exact server XML export and the privacy review remain outstanding.
