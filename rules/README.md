@@ -22,4 +22,4 @@ The associated use cases report the actual Wazuh observations and their limitati
 - `100130` covers selected user-profile Temp and Downloads paths, not every writable or startup location.
 - `100140` covers a particular `schtasks.exe` command-line form and selected directories, not every method of scheduled-task creation.
 
-The source files contain no obvious passwords, API keys, local addresses, or user identifiers. Do not upload `ossec.conf`, server secrets, or unrestricted raw alert archives. Review/redact screenshot copies separately before public release.
+The source files contain no obvious passwords, API keys, local addresses, or user identifiers. Do not upload `ossec.conf`, server secrets, or unrestricted raw alert archives.

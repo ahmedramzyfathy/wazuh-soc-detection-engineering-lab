@@ -107,7 +107,7 @@ Wazuh generated a second **`67014`, level 3** Task Scheduler registration alert.
 
 ![Task Scheduler event document shows the SOC-LAB-Negative task name and Event ID 106.](../evidence/04-10-negative-taskname-confirmation.jpg)
 
-*Figure 04.9 — Task Scheduler event details identify `SOC-LAB-Negative` and Event ID 106. This image also contains lab account and host identifiers, requiring public-copy redaction.*
+*Figure 04.9 — Task Scheduler event details identify `SOC-LAB-Negative` and Event ID 106. This image also shows the lab account, host and agent IP in the event details.*
 
 ![Wazuh custom rule 100140 filtered search remains at one hit.](../evidence/04-09-negative-no-new-100140.jpg)
 
@@ -129,10 +129,8 @@ The detection deliberately focuses on one command-line pattern. It can miss task
 
 The meaningful result is a **validated live positive**, a **benign control without a new custom alert**, and **verified cleanup**. Broader detection coverage would require more test cases.
 
-## Evidence register and publication note
+## Evidence register
 
 The eleven figures are placed beside the steps they support. Filenames and evidence descriptions are indexed in the [evidence register](../evidence/README.md). These are screenshots from the private lab, not external illustrations.
 
-**Evidence boundary:** Several saved screenshots are tightly cropped dashboard searches: a query and hit count are visible, but event rows or full rule fields are not. The write-up distinguishes what these crops show from the full lab observations. Figure 04.5 does not show the `wazuh-analysisd -t` return code, and Figure 04.11 includes an intermediate pre-cleanup state. Stronger public evidence should capture expanded event details and the final validation output.
-
-> **Publication note:** These screenshots may include usernames, device names, or internal IP addresses. Review and redact copies before making the repository public. Preserve event fields and rule IDs accurately.
+**Evidence boundary:** Several saved screenshots are tightly cropped dashboard searches: a query and hit count are visible, but event rows or full rule fields are not. The write-up distinguishes what these crops show from the full lab observations. Figure 04.5 does not show the `wazuh-analysisd -t` return code, and Figure 04.11 includes an intermediate pre-cleanup state. Stronger evidence would capture expanded event details and the final validation output.

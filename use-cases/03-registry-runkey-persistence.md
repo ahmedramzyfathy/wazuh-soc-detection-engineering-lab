@@ -51,7 +51,6 @@ Four named test entries were removed from the current user's Run key. The subseq
 - A writable path is suspicious context, not proof of malware.
 - The regex covers selected directory forms, not every writable path, variable expansion, or interpreter invocation.
 - The positive and negative checks are individual lab samples, not production false-positive-rate measurements.
-- Original XML and evidence screenshots are uploaded; public-release privacy review is pending.
 
 
 ## Evidence screenshots
@@ -60,11 +59,11 @@ Four named test entries were removed from the current user's Run key. The subseq
 
 ![Sysmon Event ID 13 Registry value change](../evidence/03-sysmon-event-13.jpg)
 
-**Positive test.** Wazuh records custom rule `100130` for the Temp path.
+**Positive test.** The Events view shows one custom rule `100130` (level 9) alert. The row shows the rule and level, not the matched registry path; the rule only matches Temp and Downloads paths.
 
 ![Wazuh positive detection rule 100130](../evidence/01-positive-100130.jpg)
 
-**Negative test comparison.** The Program Files test matched baseline rule `92302`, while the Temp test matched custom rule `100130`.
+**Negative test comparison.** The query lists two alerts: baseline rule `92302` (level 6) and custom rule `100130` (level 9). Per the lab record, `92302` came from the Program Files value and `100130` from the Temp value; the rows do not show the registry paths.
 
 ![Wazuh baseline versus custom registry alert](../evidence/02-positive-negative-comparison.jpg)
 

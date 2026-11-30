@@ -42,7 +42,7 @@ Sysmon recorded the process; no **new** `100120` alert appeared within the inspe
 
 ## Limits
 
-The validation used a specific Atomic Test sample, not an exhaustive set of PowerShell argument variations. Encoded commands can also be legitimate. Original XML and evidence screenshots are uploaded; public-release privacy review is pending.
+The validation used a specific Atomic Test sample, not an exhaustive set of PowerShell argument variations. Encoded commands can also be legitimate.
 
 
 ## Evidence screenshots

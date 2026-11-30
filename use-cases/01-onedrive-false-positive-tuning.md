@@ -1,6 +1,6 @@
 # 01 — Tuning a false-positive explorer.exe alert
 
-**Status:** Observed in lab; original XML and screenshots uploaded  
+**Status:** Observed in lab  
 **Endpoint:** `SOC-WIN-ENDPOINT`  
 **Telemetry:** Sysmon Event ID 1 — Process Create  
 **Original:** `61640` / Level 12  
@@ -20,7 +20,7 @@ Fields examined:
 
 ## Validation
 
-The source alert `61640` was visible in Wazuh. The selected OneDrive event was replayed and the custom `100110` detection was observed at level 5. A separate negative check did not satisfy all tuned conditions.
+The source alert `61640` was visible in Wazuh. The selected OneDrive event was replayed and the custom `100110` detection was observed at level 5. A separate negative check did not satisfy all tuned conditions. No screenshot of the negative check is included.
 
 **Evidence:** Baseline `61640` and tuned `100110` screenshots are linked below.
 
@@ -30,7 +30,7 @@ This was a scoped tuning decision for a known lab context—not a blanket allowl
 
 ## Follow-up
 
-Re-run a controlled positive/negative rule test transcript after any rule change, and complete a privacy review before public release.
+Re-run a controlled positive/negative rule test transcript after any rule change.
 
 
 ## Evidence screenshots

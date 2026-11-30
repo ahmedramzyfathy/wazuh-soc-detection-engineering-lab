@@ -51,13 +51,13 @@ The endpoint supplies **Sysmon Process Create (Event ID 1)** and **Registry Valu
 - [Original exported XML rules](rules/) — `100110`, `100120`, `100130`, and `100140`, with [rule notes](rules/README.md).
 - [Evidence register](evidence/README.md) — 21 selected screenshots referenced from the cases.
 - [Lab environment](docs/lab-environment.md) — components and a key logging troubleshooting example.
-- [Publication checklist](docs/publication-checklist.md) — final image/privacy and reproducibility checks.
+- [Validation notes](docs/validation-notes.md) — what was and was not re-tested, and evidence limits.
 
 ## Validation scope
 
 The results are **individual lab observations**, not detection-coverage statistics or a measured false-positive reduction. Several test executable paths were intentionally nonexistent, and no malware execution is claimed. Some screenshots show only a dashboard query and hit count rather than expanded alert details; their captions explain that limit.
 
-**Publication safety:** this source repository contains screenshots with local account/host identifiers. Keep it private until sanitized public assets have been prepared. Replacing an image does not erase earlier versions from Git history; a clean public export is preferable.
+**Screenshots and privacy:** the screenshots are unedited lab captures. Some show lab hostnames, a private lab IP address, a local Windows account name, or browser tabs. No passwords, API keys, or tokens appear in the images, files, or git history.
 
 ## Future improvements
 

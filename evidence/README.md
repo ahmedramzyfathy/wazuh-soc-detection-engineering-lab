@@ -15,9 +15,9 @@ Ten screenshots for cases 01–03 and eleven screenshots for case 04 have been u
 | Registry | [02-positive-negative-comparison.jpg](02-positive-negative-comparison.jpg) | Baseline rule `92302` versus custom `100130` |
 | Registry | [04-cleanup.jpg](04-cleanup.jpg) | Named lab Run values removed |
 
-## Before making the repository public
+## Privacy note
 
-**The images have now been visually audited:** some include local usernames, machine names, a private IP address, or unrelated browser tabs. These are **raw private-lab evidence**, not sanitized public-release copies. Create redacted assets for a new public repository; replacing or deleting files in this repository does not remove the originals from commit history. Do not alter evidence fields, timestamps, rule IDs, or test outcomes.
+The screenshots are unedited lab captures, reviewed visually. Some include a local Windows account name, lab hostnames, a private lab IP address, or browser tabs. No passwords, API keys, or tokens appear. Evidence fields, timestamps, rule IDs, and test outcomes are unaltered.
 
 ## Case 04 — Scheduled Task detection (uploaded and linked)
 
@@ -34,9 +34,9 @@ All eleven screenshots were uploaded to `evidence/` on 30 November 2026 and link
 | `04-07-positive-rule-100140.jpg` | Wazuh rule 100140 query returns one hit; detail row not shown |
 | `04-08-negative-baseline-67014.jpg` | Baseline rule 67014 filter returns two hits; detail rows not shown |
 | `04-09-negative-no-new-100140.jpg` | Rule 100140 filter remains at one hit after benign control |
-| `04-10-negative-taskname-confirmation.jpg` | Task name and Event ID 106 visible; host/user/IP require redaction |
+| `04-10-negative-taskname-confirmation.jpg` | Task name and Event ID 106 visible; event details also show lab host, user and agent IP |
 | `04-11-cleanup-confirmed.jpg` | Intermediate negative task still exists, then is deleted; final query has no output |
 
-The original uncropped files remain part of the lab conversation archive. These selected crops retain the visible fields supporting the case notes.
+These are selected crops; they retain the visible fields supporting the case notes.
 
-**Evidence quality:** Several Case 04 dashboard screenshots show queries/counts without expanded rows. Read the accompanying [case report](../use-cases/04-scheduled-task-persistence.md) for precise interpretation and [publication checklist](../docs/publication-checklist.md) for outstanding public-release work.
+**Evidence quality:** Several Case 04 dashboard screenshots show queries/counts without expanded rows. Read the accompanying [case report](../use-cases/04-scheduled-task-persistence.md) for precise interpretation and [validation notes](../docs/validation-notes.md) for the full list of evidence limits.
