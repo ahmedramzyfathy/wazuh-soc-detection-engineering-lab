@@ -68,6 +68,6 @@ Four named test entries were removed from the current user's Run key. The subseq
 
 ![Wazuh baseline versus custom registry alert](../evidence/02-positive-negative-comparison.jpg)
 
-**Cleanup.** After removing the named test Run values, the Registry query displayed the pre-existing startup entries.
+**Cleanup.** After removing the named test Run values, the Registry query displayed the pre-existing startup entries. The screenshot also retains an earlier PowerShell parsing error; the subsequent successful `reg.exe delete` results and final query are the relevant cleanup evidence.
 
 ![Registry cleanup verification](../evidence/04-cleanup.jpg)
