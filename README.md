@@ -4,7 +4,7 @@ Practical detection engineering and investigation work in an isolated Windows/Wa
 
 **Environment:** Windows 10 endpoint (`SOC-WIN-ENDPOINT`), Sysmon, Wazuh 4.14.10 (`SOC-WAZUH-SERVER`), VMware Workstation, and Atomic Red Team. Logs are forwarded from the endpoint to Wazuh for analysis.
 
-> **Project state:** Working documentation, not a production detection pack. Four cases have observed lab results. The ten screenshots for cases 01–03 have been uploaded and linked; case 04 evidence screenshots are pending upload. Live rule source exports and a final privacy review are required before making this repository public.
+> **Project state:** Working documentation, not a production detection pack. Four cases have observed lab results. All 21 selected screenshots across four cases have been uploaded and linked. Live rule source exports and a final privacy review are required before making this repository public.
 
 ## Recorded use cases
 
@@ -43,4 +43,4 @@ The listed rules represent **lab detection behavior**, not confirmed malicious i
 
 ## Next work
 
-Scheduled Task persistence (`T1053.005`) has been validated and documented. The corresponding screenshots and the authoritative rule XML still need repository upload and final review.
+Scheduled Task persistence (`T1053.005`) has been validated and documented. Its screenshots are linked in the write-up. The authoritative rule XML still needs export and review.
