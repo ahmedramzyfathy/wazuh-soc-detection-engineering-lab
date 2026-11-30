@@ -59,6 +59,6 @@ The validation used a specific Atomic Test sample, not an exhaustive set of Powe
 
 ![Wazuh rule 100120 MITRE technique metadata](../evidence/03-mitre-fields.jpg)
 
-**Negative control.** Normal PowerShell invocation observed without a new custom encoded-command alert.
+**Negative control.** Sysmon records the normal PowerShell command below. The lack of a new `100120` hit was checked separately in the Wazuh search window; that negative search result is **not shown** in this screenshot.
 
-![Normal PowerShell negative control](../evidence/04-negative-control.jpg)
+![Sysmon process event confirming the non-encoded PowerShell control command](../evidence/04-negative-control.jpg)
