@@ -1,46 +1,64 @@
 # Wazuh SOC Detection Engineering Lab
 
-Practical detection engineering and investigation work in an isolated Windows/Wazuh lab. The work focuses on collecting telemetry, understanding existing detections, writing narrowly scoped rules, and testing what does **and does not** trigger them.
+Hands-on Windows detection and investigation exercises using **Wazuh 4.14.10**, **Sysmon**, **Atomic Red Team**, and **VMware Workstation**. I started from endpoint telemetry and the built-in Wazuh rules, then wrote or tuned narrowly scoped XML detections and checked their behavior against controlled test cases.
 
-**Environment:** Windows 10 endpoint (`SOC-WIN-ENDPOINT`), Sysmon, Wazuh 4.14.10 (`SOC-WAZUH-SERVER`), VMware Workstation, and Atomic Red Team. Logs are forwarded from the endpoint to Wazuh for analysis.
+This is a **home-lab portfolio**, not a production detection pack. A matching rule identifies behavior worth investigating; it does not by itself confirm compromise.
 
-> **Project state:** Working documentation, not a production detection pack. Four cases have observed lab results. All 21 selected screenshots across four cases have been uploaded and linked. Original XML rule exports are now linked to all four use cases; a final privacy review is still required before making this repository public.
+## Lab architecture
 
-## Recorded use cases
+```mermaid
+flowchart LR
+    subgraph Lab["VMware test environment"]
+        Win["Windows 10 endpoint<br/>SOC-WIN-ENDPOINT<br/>Sysmon + Atomic Red Team"]
+        Agent["Wazuh agent<br/>EventChannel collection"]
+        Mgr["Wazuh manager 4.14.10<br/>SOC-WAZUH-SERVER<br/>Local XML rules"]
+        UI["Wazuh dashboard<br/>Threat Hunting"]
+        Win --> Agent --> Mgr --> UI
+    end
+```
 
-| Case | Detection | Wazuh rule | Observed validation |
+The endpoint supplies **Sysmon Process Create (Event ID 1)** and **Registry Value Set (Event ID 13)** telemetry. For the Scheduled Task case, I also enabled the **Task Scheduler Operational** channel to collect **Event ID 106**. See [lab environment notes](docs/lab-environment.md).
+
+## Investigated cases
+
+| Use case | Technique / focus | Custom rule | Observed result |
 | --- | --- | --- | --- |
-| [01 — OneDrive false-positive tuning](use-cases/01-onedrive-false-positive-tuning.md) | Constrain a broad `explorer.exe` alert using known OneDrive parent context | `100110`, level 5 | Original alert and tuned replay observed; negative control recorded |
-| [02 — Encoded PowerShell](use-cases/02-encoded-powershell.md) | Sysmon process creation with encoded PowerShell argument | `100120`, level 8 | Atomic test, custom alert, and normal PowerShell control |
-| [03 — Registry Run Key persistence](use-cases/03-registry-runkey-persistence.md) | Startup entry pointing into user-controlled Temp/Downloads location | `100130`, level 9 | Positive and negative live tests, with cleanup |
-| [04 — Scheduled Task creation](use-cases/04-scheduled-task-persistence.md) | ONLOGON task via `schtasks.exe`, referencing a user-writable path | `100140`, level 9 | Event 106, Sysmon Event 1, live positive and negative tests, cleanup |
+| [01 — OneDrive false-positive tuning](use-cases/01-onedrive-false-positive-tuning.md) | Contextual severity tuning for an `explorer.exe` alert | `100110`, level 5 | Original `61640` level-12 alert, tuned replay, and negative check |
+| [02 — Encoded PowerShell](use-cases/02-encoded-powershell.md) | `T1059.001` — PowerShell | `100120`, level 8 | Atomic test, live custom alert, and benign PowerShell control |
+| [03 — Registry Run Key persistence](use-cases/03-registry-runkey-persistence.md) | `T1547.001` — Registry Run Keys | `100130`, level 9 | Live positive and negative cases, Sysmon telemetry troubleshooting, cleanup |
+| [04 — Scheduled Task persistence](use-cases/04-scheduled-task-persistence.md) | `T1053.005` — Scheduled Task | `100140`, level 9 | Event ID 106, Sysmon Event ID 1, live positive and sampled negative, cleanup |
 
-The listed rules represent **lab detection behavior**, not confirmed malicious incidents. A matched alert is an investigation lead, not proof of compromise.
+## Investigation method
 
-## Detection workflow
+1. Identify the expected Windows activity and relevant log source.
+2. Generate a benign or controlled Atomic Red Team test in the VM.
+3. Check host telemetry, then inspect the existing Wazuh alert and relevant fields.
+4. Create or tune a narrowly scoped custom rule, preserving the baseline.
+5. Check the configuration and observe a matching positive; run a separate benign negative control.
+6. Record timestamps, rule IDs, outcomes, limitations, and removal of test artifacts.
 
-1. Generate a controlled behavior and confirm the host-side change.
-2. Identify the telemetry and inspect the relevant Sysmon fields.
-3. Check the Wazuh baseline detection before adding or tuning rules.
-4. Write or refine a scoped detection condition.
-5. Validate configuration, then run a positive test and a benign negative control.
-6. Save evidence, document blind spots, and clean up test artifacts.
+### Practical lessons from the lab
 
-## Repository layout
+- **Field context matters:** the OneDrive case used image, parent image, and parent command-line conditions instead of suppressing every `explorer.exe` event.
+- **Collection comes before detection:** the Registry case initially lacked Sysmon Event ID 13 until the logging configuration was adjusted.
+- **Stored field formatting matters:** the Registry regex needed adjustment for the actual backslash representation in Wazuh.
+- **A general alert is not a targeted detection:** the Scheduled Task investigation distinguished broad command-shell rules from a custom task-creation pattern.
+- **Registration is not execution:** Task Scheduler Event ID 106 shows that a task was registered, not that its action ran.
 
-- [`use-cases/`](use-cases/) — investigation notes with actual observations and limits.
-- [`evidence/`](evidence/) — uploaded lab screenshots; see [evidence register](evidence/README.md).
-- [`rules/`](rules/) — four reviewed original XML rule exports and their limitations.
-- [`docs/`](docs/) — lab components, follow-up work, and publication checks.
+## Project files
 
-## Scope and limitations
+- [Detailed use-case write-ups](use-cases/) — test steps, decisions, recorded Wazuh outcomes, and blind spots.
+- [Original exported XML rules](rules/) — `100110`, `100120`, `100130`, and `100140`, with [rule notes](rules/README.md).
+- [Evidence register](evidence/README.md) — 21 selected screenshots referenced from the cases.
+- [Lab environment](docs/lab-environment.md) — components and a key logging troubleshooting example.
+- [Publication checklist](docs/publication-checklist.md) — final image/privacy and reproducibility checks.
 
-- All exercises were run in a controlled virtual lab.
-- Test inputs are intentionally harmless. No malicious payload execution is claimed.
-- No production false-positive rate, detection coverage percentage, or false-positive reduction percentage has been measured.
-- A positive match establishes behavior for a tested sample only; it does not establish broad technique coverage.
-- Raw IP addresses, usernames, and other local identifiers in evidence must be reviewed before public release.
+## Validation scope
 
-## Next work
+The results are **individual lab observations**, not detection-coverage statistics or a measured false-positive reduction. Several test executable paths were intentionally nonexistent, and no malware execution is claimed. Some screenshots show only a dashboard query and hit count rather than expanded alert details; their captions explain that limit.
 
-Scheduled Task persistence (`T1053.005`) has been validated and documented. Its screenshots are linked in the write-up. The original rule XML is uploaded and linked to the write-up.
+**Publication safety:** this source repository contains screenshots with local account/host identifiers. Keep it private until sanitized public assets have been prepared. Replacing an image does not erase earlier versions from Git history; a clean public export is preferable.
+
+## Future improvements
+
+Extend test variations and negative controls, capture expanded Wazuh event details and manager-side test output, and evaluate additional persistence and endpoint investigation scenarios.
