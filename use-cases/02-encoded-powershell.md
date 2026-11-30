@@ -6,6 +6,8 @@
 **Source:** Sysmon Event ID 1 — Process Create  
 **Custom rule:** `100120` / Level 8
 
+**Rule XML:** [`soc_encoded_powershell.xml`](../rules/soc_encoded_powershell.xml) — direct export of the lab rule.
+
 ## Question
 
 Can this lab distinguish a PowerShell command launched with an encoded-command switch from a routine PowerShell process?
@@ -40,7 +42,7 @@ Sysmon recorded the process; no **new** `100120` alert appeared within the inspe
 
 ## Limits
 
-The validation used a specific Atomic Test sample, not an exhaustive set of PowerShell argument variations. Encoded commands can also be legitimate. Exact XML export and reviewed evidence screenshots are pending for the public portfolio.
+The validation used a specific Atomic Test sample, not an exhaustive set of PowerShell argument variations. Encoded commands can also be legitimate. Original XML and evidence screenshots are uploaded; public-release privacy review is pending.
 
 
 ## Evidence screenshots
